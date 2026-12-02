@@ -11,7 +11,7 @@ import { createPortal } from "react-dom"
  * projects drop into a captioned grid.
  *
  * The section pins its stage for "screens" screen heights of scroll. "height"
- * is the stage height and must be a definite length (default 100svh).
+ * is the stage height and must be a definite length (default 100dvh).
  * autoPlay (off by default) runs the scroll story on a loop for an unattended
  * preview; the first wheel, touch, key or scroll hands control back.
  */
@@ -186,7 +186,7 @@ function prefersReduced() {
 }
 
 export default function HelixRibbonHero({
-  height = "100svh",
+  height = "100dvh",
   screens = 5,
   greeting = "Hey, I'm",
   name = "Kedhar’",

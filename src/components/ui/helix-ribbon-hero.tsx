@@ -140,7 +140,7 @@ export function autoProgress(ms: number) {
 // #endregion
 
 const CSS = [
-  ".hrh-root{position:relative;width:100%;isolation:isolate}",
+  ".hrh-root{position:relative;width:100%;isolation:isolate;background:var(--hrh-bg)}",
   ".hrh-root img{max-width:none;display:block}",
   ".hrh-stage{position:sticky;top:0;overflow:hidden;color:var(--hrh-fg);background:var(--hrh-bg);--hrh-g:clamp(16px,2.2vw,32px);font-family:'Inter Tight',ui-sans-serif,system-ui,sans-serif}",
   ".hrh-view{position:absolute;inset:0;perspective-origin:50% 50%}",
@@ -576,7 +576,7 @@ export default function HelixRibbonHero({
     <section
       ref={rootRef}
       className={"hrh-root" + (className ? " " + className : "")}
-      style={{ height: "calc(" + height + " * " + (screens + 1) + ")", ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground }}
+      style={{ height: "calc(" + Array(screens + 1).fill(height).join(" + ") + ")", ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground }}
       aria-label={greeting + " " + name}
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
@@ -629,7 +629,7 @@ export default function HelixRibbonHero({
 
         <div ref={footRef} className="hrh-foot">
           <p className="hrh-bio hrh-fade">{bio}</p>
-          <span className="hrh-hint hrh-fade">{scrollHint}</span>
+          {scrollHint && <span className="hrh-hint hrh-fade">{scrollHint}</span>}
         </div>
 
       </div>

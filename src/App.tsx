@@ -104,7 +104,7 @@ function App(){
   resume={{href:'/Aishwarya_Singh_AI_Engineer_Resume.pdf',filename:'Aishwarya_Singh_AI_Engineer_Resume.pdf'}}
   count=""
   bio="Dubai-based AI engineer. Python, enterprise data, retrieval, and agent workflows."
-  scrollHint="Explore work"
+  scrollHint=""
   background="#f13a24"
   foreground="#fff8ed"
 /><span className="back-to-top-sentinel" aria-hidden="true"/><main>

@@ -1,0 +1,12 @@
+html,body,#root{min-height:100%}
+
+/* Keep keyboard navigation visible across the animated hero and all pages. */
+:where(a, button, summary):focus-visible {
+  outline: 3px solid #f13a24;
+  outline-offset: 4px;
+}
+
+::selection {
+  background: #f13a24;
+  color: #fff8ed;
+}

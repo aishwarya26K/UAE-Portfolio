@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Aishwarya Singh monogram">
+  <rect width="64" height="64" rx="12" fill="#f13a24"/>
+  <path d="M10 49 25 15h7l15 34h-8l-3.2-8H20.8l-3.2 8H10Zm13.5-15h9.6l-4.8-12-4.8 12Z" fill="#fff8ed"/>
+  <path d="M50 15v34" stroke="#fff8ed" stroke-width="4" stroke-linecap="square"/>
+</svg>

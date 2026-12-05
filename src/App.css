@@ -802,6 +802,7 @@ html[lang="ar"] .contact-page h1 { font-size: clamp(58px, 8vw, 110px); }
 html[lang="ar"] .profile-facts { grid-template-columns: max-content max-content minmax(0,1fr); }
 html[lang="ar"] .profile-facts li:last-child { letter-spacing: 0; }
 html[lang="ar"] .contact-links strong[dir="ltr"] { text-align: right; }
+html[lang="ar"] .system-diagram { direction: ltr; }
 html[lang="ar"] .timeline::before,
 html[lang="ar"] .timeline::after { left: auto; right: 24%; }
 html[lang="ar"] .timeline-node { left: auto; right: calc(24% - 17px); }

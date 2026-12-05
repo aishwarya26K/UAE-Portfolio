@@ -42,6 +42,10 @@ export interface HelixRibbonHeroProps {
   links?: { label: string; href: string }[]
   cta?: { label: string; href: string }
   resume?: { href: string; filename: string }
+  resumeLabel?: string
+  resumeAriaLabel?: string
+  language?: 'en' | 'ar'
+  onLanguageChange?: () => void
   /** Small label beside the headline. */
   count?: string
   bio?: string
@@ -197,6 +201,10 @@ export default function HelixRibbonHero({
   links = DEFAULT_LINKS,
   cta = { label: "Book a call", href: "mailto:kedhareswer.12110626@gmail.com" },
   resume,
+  resumeLabel = 'Resume ↓',
+  resumeAriaLabel = 'Download resume PDF',
+  language = 'en',
+  onLanguageChange,
   count = "( 12 projects )",
   bio = "Kedhareswer is a designer and front-end developer making interfaces, identities and motion for Client 1, Client 2 and Client 3.",
   scrollHint = "Scroll down",
@@ -325,7 +333,7 @@ export default function HelixRibbonHero({
       const pw = cap * 0.8
       const gap = 0.06
       const lg = cap * 0.1
-      const bw = Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
+      const bw = language === 'ar' ? Math.max(w1 / 100 + gap + pw, w2 / 100) : Math.max(w1 / 100 + gap + pw, o2 + w2 / 100)
       const bh = cap * 2 + lg
       const f = Math.min((mobile ? 0.9 : 0.8) * W / bw, (mobile ? 0.36 : 0.47) * H / bh)
       const capH = cap * f
@@ -337,9 +345,9 @@ export default function HelixRibbonHero({
         el.dataset.y = String((capTop - base * f + capH) / s)
       }
       place(l1, left, topY)
-      place(l2, left + o2 * f, topY + capH + lg * f)
+      place(l2, language === 'ar' ? left + (bw - w2 / 100) * f : left + o2 * f, topY + capH + lg * f)
       L.l1x = left
-      L.l2x = left + o2 * f
+      L.l2x = language === 'ar' ? left + (bw - w2 / 100) * f : left + o2 * f
       port.style.width = px((pw * f) / s)
       port.style.height = px(capH / s)
       port.dataset.x = String((left + (w1 / 100 + gap) * f) / s)
@@ -564,7 +572,9 @@ export default function HelixRibbonHero({
   }, [ready, reduced, autoPlay, greeting, name, ribbon.length, tiles.length])
 
   const letters = (text: string, delay0: number) =>
-    Array.from(text).map((c, i) => (
+    language === 'ar' && /[\u0600-\u06ff]/.test(text)
+      ? <span className="hrh-ch" style={{ animationDelay: delay0 + 's', fontFamily: 'Tahoma, Arial, sans-serif', fontWeight: 800, textTransform: 'none' }} dir="rtl">{text}</span>
+      : Array.from(text).map((c, i) => (
       <span key={i} className="hrh-ch" style={{ animationDelay: delay0 + i * 0.045 + "s" }}>
         {c === " " ? <span style={{ display: "inline-block", width: "0.12em" }} /> : c}
       </span>
@@ -578,6 +588,7 @@ export default function HelixRibbonHero({
       className={"hrh-root" + (className ? " " + className : "")}
       style={{ height: "calc(" + Array(screens + 1).fill(height).join(" + ") + ")", ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground }}
       aria-label={greeting + " " + name}
+      dir="ltr"
     >
       {fontHref && <link rel="stylesheet" href={fontHref} />}
       <style>{CSS}</style>
@@ -585,10 +596,7 @@ export default function HelixRibbonHero({
         <div ref={viewRef} className="hrh-view">
           <div className="hrh-scene">
             <h1 ref={l1Ref} className="hrh-line" style={{ margin: 0 }} aria-label={greeting + " " + name}>
-              <span data-lead="" style={{ display: "inline-block" }}>
-                {letters(firstWord + " ", 0.08)}
-              </span>
-              {letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}
+              {language === 'ar' ? <span data-lead="" style={{ display: 'inline-block' }}>{letters(greeting, 0.08)}</span> : <><span data-lead="" style={{ display: "inline-block" }}>{letters(firstWord + " ", 0.08)}</span>{letters(restWords.trimStart(), 0.08 + (firstWord.length + 1) * 0.045)}</>}
             </h1>
             <div ref={portRef} className="hrh-port">
               <img src={portrait} alt={portraitAlt} width={480} height={600} style={{ maxWidth: "none" }} draggable={false} />
@@ -635,7 +643,7 @@ export default function HelixRibbonHero({
       </div>
     </section>
     {typeof document !== "undefined" && createPortal(
-        <nav ref={navRef} className="hrh-nav" aria-label="Main" style={{ ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground, ["--hrh-g" as string]: "clamp(16px,2.2vw,32px)" }}>
+        <nav ref={navRef} className="hrh-nav" aria-label={language === 'ar' ? 'التنقل الرئيسي' : 'Main'} dir={language === 'ar' ? 'rtl' : 'ltr'} style={{ ["--hrh-bg" as string]: background, ["--hrh-fg" as string]: foreground, ["--hrh-g" as string]: "clamp(16px,2.2vw,32px)" }}>
           <a href="#">{brand}</a>
           <div className="hrh-links">
             {links.map((l, i) => (
@@ -646,8 +654,9 @@ export default function HelixRibbonHero({
             ))}
           </div>
           <div className="hrh-actions">
-            {resume && <a href={resume.href} download={resume.filename} aria-label="Download resume PDF">Resume ↓</a>}
+            {resume && <a href={resume.href} download={resume.filename} aria-label={resumeAriaLabel}>{resumeLabel}</a>}
             <a href={cta.href}>{cta.label}</a>
+            {onLanguageChange && <button type="button" className="hrh-language" onClick={onLanguageChange} lang={language === 'ar' ? 'en' : 'ar'} aria-label={language === 'ar' ? 'Switch to English' : 'التبديل إلى العربية'}>{language === 'ar' ? 'EN' : 'العربية'}</button>}
           </div>
         </nav>, document.body)}
   </>

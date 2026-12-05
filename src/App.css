@@ -758,3 +758,56 @@ main [id] { scroll-margin-top: 64px; }
   .motion-ready .capabilities .skill-cards,
   .motion-ready .capabilities .certifications { transition-delay: .1s; }
 }
+
+/* Language controls use the same red, cream, and ink palette as the portfolio. */
+.hrh-nav .hrh-language,
+.contact-nav .language-switch {
+  appearance: none;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  padding: 7px 11px;
+  font: inherit;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+.hrh-nav .hrh-language:hover { background: #fff8ed; color: #f13a24; }
+.contact-nav .language-switch:hover { background: #151515; color: #f3f0e9; }
+.hrh-nav .hrh-language:focus-visible,
+.contact-nav .language-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.contact-nav__actions { display: flex; align-items: center; gap: clamp(12px, 2vw, 24px); }
+.contact-nav { direction: ltr; }
+.hrh-nav { direction: ltr !important; }
+html[lang="ar"] body { font-family: Tahoma, Arial, sans-serif; }
+html[lang="ar"] .hrh-nav,
+html[lang="ar"] .contact-page { font-family: Tahoma, Arial, sans-serif; }
+html[lang="ar"] .eyebrow,
+html[lang="ar"] .hrh-nav,
+html[lang="ar"] .project-info small,
+html[lang="ar"] .timeline time,
+html[lang="ar"] .timeline b,
+html[lang="ar"] .tags b { text-transform: none; letter-spacing: 0; }
+html[lang="ar"] .intro h2 { letter-spacing: -.025em; line-height: 1.25; }
+html[lang="ar"] .intro h2 em { font-style: normal; }
+html[lang="ar"] .project-info h3 { font-family: Anton, Impact, sans-serif; text-align: right; }
+html[lang="ar"] .timeline h3,
+html[lang="ar"] .skill-card__headline h3,
+html[lang="ar"] .career-footer h2,
+html[lang="ar"] .contact-page h1 { letter-spacing: -.025em; line-height: 1.25; }
+html[lang="ar"] .career-footer h2 { font-family: Tahoma, Arial, sans-serif; font-size: clamp(38px, 6vw, 88px); font-weight: 800; }
+html[lang="ar"] .contact-page h1 { font-size: clamp(58px, 8vw, 110px); }
+html[lang="ar"] .profile-facts { grid-template-columns: max-content max-content minmax(0,1fr); }
+html[lang="ar"] .profile-facts li:last-child { letter-spacing: 0; }
+html[lang="ar"] .contact-links strong[dir="ltr"] { text-align: right; }
+@media (max-width: 760px) {
+  html[lang="ar"] .intro h2 { font-size: clamp(38px, 9vw, 62px); }
+  html[lang="ar"] .profile-facts { grid-template-columns: 1fr; }
+  .contact-nav__actions { gap: 10px; }
+}
+@media (max-width: 420px) {
+  .hrh-nav .hrh-language { padding: 6px 8px; }
+  .contact-nav .language-switch { padding: 6px 8px; }
+}

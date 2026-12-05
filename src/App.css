@@ -802,9 +802,18 @@ html[lang="ar"] .contact-page h1 { font-size: clamp(58px, 8vw, 110px); }
 html[lang="ar"] .profile-facts { grid-template-columns: max-content max-content minmax(0,1fr); }
 html[lang="ar"] .profile-facts li:last-child { letter-spacing: 0; }
 html[lang="ar"] .contact-links strong[dir="ltr"] { text-align: right; }
+html[lang="ar"] .timeline::before,
+html[lang="ar"] .timeline::after { left: auto; right: 24%; }
+html[lang="ar"] .timeline-node { left: auto; right: calc(24% - 17px); }
+html[lang="ar"] .timeline-content { padding-left: 0; padding-right: 46px; }
 @media (max-width: 760px) {
   html[lang="ar"] .intro h2 { font-size: clamp(38px, 9vw, 62px); }
   html[lang="ar"] .profile-facts { grid-template-columns: 1fr; }
+  html[lang="ar"] .timeline::before,
+  html[lang="ar"] .timeline::after { left: auto; right: 17px; }
+  html[lang="ar"] .timeline article { padding-left: 0; padding-right: 52px; }
+  html[lang="ar"] .timeline-node { left: auto; right: 0; }
+  html[lang="ar"] .timeline-content { padding-right: 0; }
   .contact-nav__actions { gap: 10px; }
 }
 @media (max-width: 420px) {
